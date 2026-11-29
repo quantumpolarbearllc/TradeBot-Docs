@@ -121,8 +121,9 @@ almost six hours of the catch-up night.
 > had its own flaw: it treated Sunday's routine refusal as a missing day. That
 > would have stopped every Monday's run and every run after a holiday. It was
 > found on the first weekend, before any Monday it would have hit, and has
-> been corrected. With the four normaliser speed-ups deployed, the normalising
-> stage took about 15 minutes, against six hours before.
+> been corrected. With the four normaliser speed-ups deployed, the whole nightly
+> chain took 1 hour 33 minutes on 2026-11-28, against a 9.5-hour window. That
+> was one fairly light night.
 
 Every pre-registered test has run. **There is still no out-of-sample test of any
 kind**; a genuine one needs pre-2016 delisted-inclusive price data this project
