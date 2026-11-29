@@ -115,6 +115,14 @@ almost six hours of the catch-up night.
 > deployed. The two lost business days are recovered automatically once it is
 > deployed. The dry runs on those nights planned on stale filings, so they do
 > not count as fidelity records.
+>
+> **Update 2026-11-29.** Deployed 2026-11-28. Both lost days are recovered
+> (4,899 and 4,565 filings), and the panel is current to 2026-11-27. The fix
+> had its own flaw: it treated Sunday's routine refusal as a missing day. That
+> would have stopped every Monday's run and every run after a holiday. It was
+> found on the first weekend, before any Monday it would have hit, and has
+> been corrected. With the four normaliser speed-ups deployed, the normalising
+> stage took about 15 minutes, against six hours before.
 
 Every pre-registered test has run. **There is still no out-of-sample test of any
 kind**; a genuine one needs pre-2016 delisted-inclusive price data this project
@@ -136,7 +144,7 @@ is backtest → paper → small live → scale.
 
 | | Status |
 |---|---|
-| Design | **Complete** through the 140th decision. The ten open questions now carry dispositions — one is answered, one is partly answered, the rest are moot rather than resolved — see §5 |
+| Design | **Complete** through the 141st decision. The ten open questions now carry dispositions — one is answered, one is partly answered, the rest are moot rather than resolved — see §5 |
 | Feed measurement | **Complete** — five feeds measured against live APIs |
 | Literature review | **Complete** |
 | Droplet | Hardened, 100 GB volume, stack running. **Nightly timer running since 2026-11-24; trading timer installed disabled.** *Corrected 2026-11-28:* this row still said the timer was paused after it had been enabled. From 11-25 to 11-28 the nightly chain ran without new filings (§0) |
