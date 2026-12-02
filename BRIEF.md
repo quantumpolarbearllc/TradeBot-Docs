@@ -125,6 +125,24 @@ almost six hours of the catch-up night.
 > chain took 1 hour 33 minutes on 2026-11-28, against a 9.5-hour window. That
 > was one fairly light night.
 
+> **Update 2026-12-02: paper trading is switched on.** The first session is
+> 2026-12-03, before the US open. It begins the paper stage's count: twenty
+> consecutive clean trading days and at least four calendar weeks. The stage
+> tests operations only (orders fill, reconcile and stay idempotent). Its
+> returns are not a criterion. The conditions set before it started were all
+> checked first. The nightly chain completed four nights, and the last
+> finished by 05:20 UTC. Each night's rehearsal passed every guard. On
+> 2026-12-01 the rehearsal planned exactly the eight names the backtest's own
+> code selects for that date. That check reads the same stored tables as the
+> backtest; it is not an independent rebuild of the universe.
+>
+> One question for any later real-money stage was found and not yet decided.
+> The risk gate stops new entries after a 15% fall from peak equity, and the
+> backtest has no such halt; its worst drawdown is about −43%. In a live
+> account the halt would stop buying where the backtest kept going, so live
+> and backtest would diverge by design. In the paper account it cannot
+> trigger, because the account holds more than the book.
+
 Every pre-registered test has run. **There is still no out-of-sample test of any
 kind**; a genuine one needs pre-2016 delisted-inclusive price data this project
 does not hold.
@@ -145,14 +163,14 @@ is backtest → paper → small live → scale.
 
 | | Status |
 |---|---|
-| Design | **Complete** through the 141st decision. The ten open questions now carry dispositions — one is answered, one is partly answered, the rest are moot rather than resolved — see §5 |
+| Design | **Complete** through the 142nd decision. The ten open questions now carry dispositions — one is answered, one is partly answered, the rest are moot rather than resolved — see §5 |
 | Feed measurement | **Complete** — five feeds measured against live APIs |
 | Literature review | **Complete** |
-| Droplet | Hardened, 100 GB volume, stack running. **Nightly timer running since 2026-11-24; trading timer installed disabled.** *Corrected 2026-11-28:* this row still said the timer was paused after it had been enabled. From 11-25 to 11-28 the nightly chain ran without new filings (§0) |
+| Droplet | Hardened, 100 GB volume, stack running. **Nightly timer running since 2026-11-24; trading timer enabled 2026-12-02, first paper session 2026-12-03.** *Corrected 2026-11-28:* this row still said the timer was paused after it had been enabled. From 11-25 to 11-28 the nightly chain ran without new filings (§0) |
 | **M1 — ingest → raw store** | **Complete.** Both feeds backfilled, arriving daily, gaps visible |
 | **M2 — normalise → features** | **Complete.** Normalisation and the Tier A features both — filings, bars, corporate actions, 13(f) share classes, security identity, the 13D/G CUSIP↔CIK edge, the quarterly full index, insider transactions, earnings CAR and filing-language distance |
 | **M3 — backtest** | **Run: small, real in one half, never tested out of sample.** See §0. 53,152 logged trials across 134 registrations. The backtest now follows the live rule by default |
-| **M4 — paper** | **Built, never traded.** Risk gate, idempotent order log with the mode recorded and committed before each send, broker reconciliation that halts on any mismatch, a nightly chain that stops at its first failure, and a trading timer installed disabled. One dry run matched the backtest's candidates exactly. **Fractional order sizing measured against the broker's fractionable list: 0.70% of candidate-days not fractionable, within the 5% line** (2026-11-21) |
+| **M4 — paper** | **Built; paper trading enabled 2026-12-02, first session 2026-12-03.** Risk gate, idempotent order log with the mode recorded and committed before each send, broker reconciliation that halts on any mismatch, a nightly chain that stops at its first failure, and a trading timer that refuses unless that night's chain completed. Dry runs on 2026-09-14 and 2026-12-01 matched the backtest's candidates exactly. **Fractional order sizing measured against the broker's fractionable list: 0.70% of candidate-days not fractionable, within the 5% line** (2026-11-21) |
 | M5–M6 — live | Not started. A written ladder of small real-money stages, each an explicit human decision |
 | Backtest harness | **Built and used.** Four arms, every run logged, both trial tables append-only by trigger |
 | Old repo | Archived. Not a reference for anything |

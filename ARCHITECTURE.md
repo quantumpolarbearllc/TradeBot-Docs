@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** M3 run — small, real in one half, never tested out of sample; M4 built, never traded · **Last updated:** 2026-11-21
+**Status:** M3 run — small, real in one half, never tested out of sample; M4 built, paper enabled 2026-12-02 · **Last updated:** 2026-12-02
 
 A daily-rebalance research and execution system for **US small-cap equities**,
 built filings-first. This document is the wireframe: what the pieces are, why
@@ -91,7 +91,8 @@ own window, and an effect in one half of its sample is not dependable. *Stated
 passed.* M4 proceeds for operational validation only, which is the sole purpose
 the paper stage was given. **M4 is built and has never
 traded**: broker integration, idempotent order records, reconciliation, the risk
-gate and a nightly chain all exist, with the trading timer installed disabled.
+gate and a nightly chain all exist. *Updated 2026-12-02:* the trading timer is
+enabled; the first paper session is 2026-12-03.
 Until 2026-09-13 every HTTP call in the package was a `GET`; there is now
 exactly one `POST`: order submission, in the broker client. **M5 and M6 are not started** — each step up is a written,
 explicit human decision.
