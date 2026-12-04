@@ -152,6 +152,16 @@ almost six hours of the catch-up night.
 > nightly rehearsal never ran the reconciliation step, so four clean
 > rehearsals could not have caught this. Making the rehearsal reconcile
 > without writing anything is proposed and not yet built.
+>
+> **Update, same day.** Built and reviewed. Building it turned up an older
+> defect. The risk gate always approves exits, but the nightly rehearsal
+> failed whenever the gate would refuse a new purchase. A failed rehearsal
+> writes no success marker, and the trading session will not start without
+> one. So on a day a loss limit, the drawdown limit or the kill switch
+> blocked new buys, no session would have run, and no position could have
+> been sold. The book has always been empty, so it never happened. Now the
+> rehearsal fails only on what would halt the real session, and it checks
+> reconciliation without writing anything.
 
 Every pre-registered test has run. **There is still no out-of-sample test of any
 kind**; a genuine one needs pre-2016 delisted-inclusive price data this project
@@ -173,7 +183,7 @@ is backtest → paper → small live → scale.
 
 | | Status |
 |---|---|
-| Design | **Complete** through the 143rd decision. The ten open questions now carry dispositions — one is answered, one is partly answered, the rest are moot rather than resolved — see §5 |
+| Design | **Complete** through the 144th decision. The ten open questions now carry dispositions — one is answered, one is partly answered, the rest are moot rather than resolved — see §5 |
 | Feed measurement | **Complete** — five feeds measured against live APIs |
 | Literature review | **Complete** |
 | Droplet | Hardened, 100 GB volume, stack running. **Nightly timer running since 2026-11-24; trading timer enabled 2026-12-02. The 12-03 session halted on an order left by the previous build; on a new paper account, the first counted session is 2026-12-04.** *Corrected 2026-11-28:* this row still said the timer was paused after it had been enabled. From 11-25 to 11-28 the nightly chain ran without new filings (§0) |
