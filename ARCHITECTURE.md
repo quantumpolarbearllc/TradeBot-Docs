@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** M3 run — small, real in one half, never tested out of sample; M4 built, paper enabled 2026-12-02 · **Last updated:** 2026-12-07
+**Status:** M3 run — small, real in one half, never tested out of sample; M4 built, paper enabled 2026-12-02, clean-day count at zero · **Last updated:** 2026-12-10
 
 A daily-rebalance research and execution system for **US small-cap equities**,
 built filings-first. This document is the wireframe: what the pieces are, why
@@ -32,7 +32,8 @@ came from a backtest that could buy names it already held. Nothing is
 out-of-sample.
 
 **The execution path was built on that basis and has never placed an order**
-(§3, §5.10). *Added 2026-11-21:* it sizes every order as a fractional share
+(§3, §5.10). *Corrected 2026-12-10:* it has placed orders once, seven paper
+purchases on 2026-12-04. *Added 2026-11-21:* it sizes every order as a fractional share
 quantity, at every book size. Whether every candidate can be bought that way
 was never measured. Measured the same day: 0.70% of candidate-days are not
 fractionable, within the 5% line registered before the run. The current state, the measurements and what comes next are in
@@ -98,6 +99,10 @@ On a new account, the first counted session is 2026-12-04.
 *Corrected 2026-12-07:* "has never traded" above is no longer true. The
 2026-12-04 session sent seven paper purchases, sized for a $10,000 book
 because of a hand-set configuration value; the planned $12,000 is restored.
+*Updated 2026-12-10:* no session ran after that one. The nightly rehearsal
+mistook every held position for a discrepancy, which blocked the session; a
+second defect would have refused purchases on any day after a trade. Both are
+fixed, and the count of clean days is back to zero.
 Until 2026-09-13 every HTTP call in the package was a `GET`; there is now
 exactly one `POST`: order submission, in the broker client. **M5 and M6 are not started** — each step up is a written,
 explicit human decision.
