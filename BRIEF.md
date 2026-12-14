@@ -1,6 +1,6 @@
 # BRIEF — read this first
 
-**Last updated:** 2026-12-10 · **Phase:** M3 has run — **small, real in one half, and never tested out of sample**; paper trading is enabled and has traded once (2026-12-04); a defect stopped the sessions after it, and the clean-day count is back to zero
+**Last updated:** 2026-12-14 · **Phase:** M3 has run — **small, real in one half, and never tested out of sample**; paper trading is enabled and has traded once (2026-12-04); a defect stopped the sessions after it, and the clean-day count is back to zero; the SEC's daily filing index stopped after 12-04, and a substitute file is now read
 
 This file exists so a Claude Desktop session (or any collaborator) can get
 fully current in one read, with no prior context and nothing pasted in.
@@ -202,6 +202,20 @@ almost six hours of the catch-up night.
 > three days. A chain that stops for any reason also sends no sales; none is due
 > for about three months, and whether that should change is undecided.
 
+> **Update, 2026-12-14: the missing index is not on our side, and a substitute
+> is now read.** The SEC refuses the `master` file for every date after 12-04
+> with the error its storage returns for a file that does not exist, while the
+> same request for 12-04 still succeeds. Its directory listing has no `master`
+> file after 12-04, but it does have the `company` file, the same index sorted
+> by company name, for 12-07 to 12-11. The two were compared on 5 dates that
+> have both: they list the same filings. One difference: `company` keeps only
+> the first 15 characters of a form name. Three rare form names are longer
+> than that, and no signal reads them. The ownership-stake forms are at most
+> 14 characters and arrive whole. The nightly run now reads `company` when
+> `master` is refused, and goes back for the missed dates on its own. This
+> is an infrastructure failure, so the count of clean days pauses rather than
+> resets; it was already zero. Not yet deployed.
+
 Every pre-registered test has run. **There is still no out-of-sample test of any
 kind**; a genuine one needs pre-2016 delisted-inclusive price data this project
 does not hold.
@@ -222,7 +236,7 @@ is backtest → paper → small live → scale.
 
 | | Status |
 |---|---|
-| Design | **Complete** through the 146th decision. The ten open questions now carry dispositions — one is answered, one is partly answered, the rest are moot rather than resolved — see §5 |
+| Design | **Complete** through the 147th decision. The ten open questions now carry dispositions — one is answered, one is partly answered, the rest are moot rather than resolved — see §5 |
 | Feed measurement | **Complete** — five feeds measured against live APIs |
 | Literature review | **Complete** |
 | Droplet | Hardened, 100 GB volume, stack running. **Nightly timer running since 2026-11-24; trading timer enabled 2026-12-02. The 12-03 session halted on an order left by the previous build; on a new paper account, the first counted session was 2026-12-04 (seven paper purchases). No session has run since (2026-12-10, §0).** *Corrected 2026-11-28:* this row still said the timer was paused after it had been enabled. From 11-25 to 11-28 the nightly chain ran without new filings (§0) |

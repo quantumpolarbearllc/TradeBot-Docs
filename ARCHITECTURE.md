@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** M3 run — small, real in one half, never tested out of sample; M4 built, paper enabled 2026-12-02, clean-day count at zero · **Last updated:** 2026-12-10
+**Status:** M3 run — small, real in one half, never tested out of sample; M4 built, paper enabled 2026-12-02, clean-day count at zero · **Last updated:** 2026-12-14
 
 A daily-rebalance research and execution system for **US small-cap equities**,
 built filings-first. This document is the wireframe: what the pieces are, why
@@ -103,6 +103,9 @@ because of a hand-set configuration value; the planned $12,000 is restored.
 mistook every held position for a discrepancy, which blocked the session; a
 second defect would have refused purchases on any day after a trade. Both are
 fixed, and the count of clean days is back to zero.
+*Updated 2026-12-14:* the SEC has published no daily `master` filing index
+after 2026-12-04. The nightly run now reads the `company` index for the same
+day instead, which lists the same filings but cuts form names at 15 characters.
 Until 2026-09-13 every HTTP call in the package was a `GET`; there is now
 exactly one `POST`: order submission, in the broker client. **M5 and M6 are not started** — each step up is a written,
 explicit human decision.
