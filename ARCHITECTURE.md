@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** M3 run — small, real in one half, never tested out of sample; M4 built, paper enabled 2026-12-02, clean-day count at zero · **Last updated:** 2026-12-14
+**Status:** M3 run — small, real in one half, never tested out of sample; M4 built, paper enabled 2026-12-02 and trading daily from 2026-12-15, clean-day count 2 · **Last updated:** 2026-12-17
 
 A daily-rebalance research and execution system for **US small-cap equities**,
 built filings-first. This document is the wireframe: what the pieces are, why
@@ -33,7 +33,8 @@ out-of-sample.
 
 **The execution path was built on that basis and has never placed an order**
 (§3, §5.10). *Corrected 2026-12-10:* it has placed orders once, seven paper
-purchases on 2026-12-04. *Added 2026-11-21:* it sizes every order as a fractional share
+purchases on 2026-12-04. *Corrected 2026-12-17:* it has now traded on four
+paper sessions, 12-04 and every weekday from 12-15. *Added 2026-11-21:* it sizes every order as a fractional share
 quantity, at every book size. Whether every candidate can be bought that way
 was never measured. Measured the same day: 0.70% of candidate-days are not
 fractionable, within the 5% line registered before the run. The current state, the measurements and what comes next are in

@@ -1,6 +1,6 @@
 # BRIEF — read this first
 
-**Last updated:** 2026-12-14 · **Phase:** M3 has run — **small, real in one half, and never tested out of sample**; paper trading is enabled and has traded once (2026-12-04); a defect stopped the sessions after it, and the clean-day count is back to zero; the SEC's daily filing index stopped after 12-04, and a substitute file is now read
+**Last updated:** 2026-12-17 · **Phase:** M3 has run — **small, real in one half, and never tested out of sample**; paper trading is enabled and has traded on every weekday since 2026-12-15; the clean-day count is 2 of the 20 needed; the SEC's daily filing index was late, not stopped (corrected 2026-12-17)
 
 This file exists so a Claude Desktop session (or any collaborator) can get
 fully current in one read, with no prior context and nothing pasted in.
@@ -216,6 +216,28 @@ almost six hours of the catch-up night.
 > is an infrastructure failure, so the count of clean days pauses rather than
 > resets; it was already zero. Not yet deployed.
 
+> **Correction, 2026-12-17: the SEC did not stop publishing the `master`
+> index. It published it late.** The update above said the file stopped after
+> 12-04. All five missing days (12-07 to 12-11) appeared together at 02:50 UTC
+> on 12-15, six to ten days late. The nightly run read them 43 minutes later,
+> on the first night after the substitute was deployed. Each has the same number
+> of distinct filings as the `company` file had for that date, on 5 of 5 (counts
+> compared, not lists). So the substitute has not yet been needed. It has only
+> been refused, for weekend dates. The path that reads it has run only in
+> tests, and will run for real the next time the SEC is late. Why the files were
+> late is unknown.
+>
+> **Paper trading has resumed.** Sessions ran on 12-15, 12-16 and 12-17 and
+> sent 10, 9 and 12 purchases of about $100 each ($12,000 / 120 positions).
+> The seven purchases of 12-04 are now reconciled. On every decision date so
+> far (4 of 4), the names bought are exactly the backtest panel's candidates
+> that day, minus names already held. Every order is paper, and none has
+> failed. Days 12-14 and 12-15 are fully reconciled, so **the clean-day count
+> is 2**. The third depends on the 12-18 session reconciling the 12 purchases
+> of 12-16. Purchases have filled at $99.77–$106.03, because the quantity is
+> fixed from a price taken before the open. No return is concluded from a few
+> days of paper trading.
+
 Every pre-registered test has run. **There is still no out-of-sample test of any
 kind**; a genuine one needs pre-2016 delisted-inclusive price data this project
 does not hold.
@@ -236,14 +258,14 @@ is backtest → paper → small live → scale.
 
 | | Status |
 |---|---|
-| Design | **Complete** through the 147th decision. The ten open questions now carry dispositions — one is answered, one is partly answered, the rest are moot rather than resolved — see §5 |
+| Design | **Complete** through the 148th decision. The ten open questions now carry dispositions — one is answered, one is partly answered, the rest are moot rather than resolved — see §5 |
 | Feed measurement | **Complete** — five feeds measured against live APIs |
 | Literature review | **Complete** |
-| Droplet | Hardened, 100 GB volume, stack running. **Nightly timer running since 2026-11-24; trading timer enabled 2026-12-02. The 12-03 session halted on an order left by the previous build; on a new paper account, the first counted session was 2026-12-04 (seven paper purchases). No session has run since (2026-12-10, §0).** *Corrected 2026-11-28:* this row still said the timer was paused after it had been enabled. From 11-25 to 11-28 the nightly chain ran without new filings (§0) |
+| Droplet | Hardened, 100 GB volume, stack running. **Nightly timer running since 2026-11-24; trading timer enabled 2026-12-02. The 12-03 session halted on an order left by the previous build; on a new paper account, the first counted session was 2026-12-04 (seven paper purchases). No session ran again until 2026-12-15; sessions have run every weekday since (§0).** *Corrected 2026-11-28:* this row still said the timer was paused after it had been enabled. From 11-25 to 11-28 the nightly chain ran without new filings (§0) |
 | **M1 — ingest → raw store** | **Complete.** Both feeds backfilled, arriving daily, gaps visible |
 | **M2 — normalise → features** | **Complete.** Normalisation and the Tier A features both — filings, bars, corporate actions, 13(f) share classes, security identity, the 13D/G CUSIP↔CIK edge, the quarterly full index, insider transactions, earnings CAR and filing-language distance |
 | **M3 — backtest** | **Run: small, real in one half, never tested out of sample.** See §0. 53,152 logged trials across 134 registrations. The backtest now follows the live rule by default |
-| **M4 — paper** | **Built; paper trading enabled 2026-12-02. First session 2026-12-03 halted correctly on a stale order; first counted session 2026-12-04: seven paper purchases, sized for $10,000 rather than $12,000 by a configuration value since corrected. A defect in the nightly rehearsal blocked every session after it; fixed 2026-12-10, and the clean-day count is back to zero.** Risk gate, idempotent order log with the mode recorded and committed before each send, broker reconciliation that halts on any mismatch, a nightly chain that stops at its first failure, and a trading timer that refuses unless that night's chain completed. Dry runs on 2026-09-14 and 2026-12-01 matched the backtest's candidates exactly. **Fractional order sizing measured against the broker's fractionable list: 0.70% of candidate-days not fractionable, within the 5% line** (2026-11-21) |
+| **M4 — paper** | **Built; paper trading enabled 2026-12-02. First session 2026-12-03 halted correctly on a stale order; first counted session 2026-12-04: seven paper purchases, sized for $10,000 rather than $12,000 by a configuration value since corrected. A defect in the nightly rehearsal blocked every session after it; fixed 2026-12-10, and the clean-day count went back to zero. Sessions resumed 2026-12-15; the count is 2 (2026-12-17).** Risk gate, idempotent order log with the mode recorded and committed before each send, broker reconciliation that halts on any mismatch, a nightly chain that stops at its first failure, and a trading timer that refuses unless that night's chain completed. Dry runs on 2026-09-14 and 2026-12-01 matched the backtest's candidates exactly. **Fractional order sizing measured against the broker's fractionable list: 0.70% of candidate-days not fractionable, within the 5% line** (2026-11-21) |
 | M5–M6 — live | Not started. A written ladder of small real-money stages, each an explicit human decision |
 | Backtest harness | **Built and used.** Four arms, every run logged, both trial tables append-only by trigger |
 | Old repo | Archived. Not a reference for anything |
